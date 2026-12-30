@@ -37,6 +37,15 @@ The lab consists of two virtual machines running within a private virtual networ
 
 ## Network Architecture
 
+```mermaid
+flowchart TD
+    A["Windows Host"] --> B["VMware Workstation Pro"]
+    B --> C["VMnet1 - Host-only Network<br/>192.168.75.0/24"]
+    C --> D["Kali Linux<br/>192.168.75.130"]
+    C --> E["Ubuntu Server<br/>192.168.75.129"]
+    D <-->|"SSH - TCP 22"| E
+```
+
 - Virtual Network: VMnet1
 - Network Address: 192.168.75.0/24
 - Subnet Mask: 255.255.255.0
